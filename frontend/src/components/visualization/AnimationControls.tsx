@@ -1,0 +1,7 @@
+import { Pause, Play, RotateCcw } from 'lucide-react';
+
+interface Props { playing: boolean; step: number; total: number; speed: number; enabled: boolean; onPlay: () => void; onPause: () => void; onReset: () => void; onSpeed: (speed: number) => void }
+export function AnimationControls({ playing, step, total, speed, enabled, onPlay, onPause, onReset, onSpeed }: Props) {
+  const progress = total ? (step / Math.max(1, total - 1)) * 100 : 0;
+  return <div className="animation-controls"><div className="control-buttons"><button className="play-button" disabled={!enabled} onClick={playing ? onPause : onPlay} aria-label={playing ? 'Pause route' : 'Play route'}>{playing ? <Pause size={15} fill="currentColor" /> : <Play size={15} fill="currentColor" />}</button><button className="icon-button compact" disabled={!enabled} onClick={onReset} aria-label="Restart animation"><RotateCcw size={15} /></button><div className="progress-wrap"><div className="progress-info"><span>Route progress</span><span>{enabled ? `${step + 1} / ${total}` : '—'}</span></div><div className="progress-track"><div style={{ width: `${progress}%` }} /></div></div><label className="speed-select">Speed <select value={speed} onChange={(event) => onSpeed(Number(event.target.value))}><option value={0.5}>0.5×</option><option value={1}>1×</option><option value={1.5}>1.5×</option><option value={2}>2×</option></select></label></div></div>;
+}
