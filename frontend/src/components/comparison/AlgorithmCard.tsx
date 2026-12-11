@@ -1,0 +1,9 @@
+import { ArrowDownRight, ArrowUpRight, Check } from 'lucide-react';
+import type { CSSProperties } from 'react';
+import type { AlgorithmDefinition, AlgorithmResult } from '../../types/algorithm.types';
+import type { ComparisonMetrics } from '../../types/metrics.types';
+
+interface Props { definition: AlgorithmDefinition; result: AlgorithmResult; metrics: ComparisonMetrics; selected: boolean; enabled: boolean; onSelect: () => void }
+export function AlgorithmCard({ definition, result, metrics, selected, enabled, onSelect }: Props) {
+  return <button className={`algorithm-card ${selected ? 'active' : ''} ${enabled ? '' : 'pending'}`} style={{ '--algorithm-color': definition.color } as CSSProperties} onClick={onSelect} disabled={!enabled} aria-pressed={selected}><div className="algorithm-head"><div><div className="algorithm-name">{definition.name}</div><span className="algorithm-type">{definition.kind}</span></div>{metrics.shortestAlgorithm === definition.id && enabled && <span className="best-tag"><Check size={11}/> SHORTEST</span>}</div><div className="metric-primary"><strong>{enabled ? result.totalDistance.toLocaleString() : '—'}</strong><span>units</span></div><div className="card-stats"><div><span>Execution</span><b>{enabled ? `${result.executionTimeMs.toFixed(1)} ms` : '—'}</b></div><div><span>Visited</span><b>{enabled ? `${result.visitedPoints} / ${result.visitedPoints}` : '—'}</b></div></div><div className="route-line"><span>VISIT ORDER</span><div>{enabled ? result.route.join(' · ') : 'Run comparison to reveal route'}</div></div><div className="algorithm-foot"><span className="theory">{definition.theory}</span>{enabled && <span className="gap-chip">{metrics.distanceGapPercent[definition.id] <= 0 ? <ArrowDownRight size={12}/> : <ArrowUpRight size={12}/>} {metrics.distanceGapPercent[definition.id] === 0 ? 'Baseline' : `${metrics.distanceGapPercent[definition.id]}%`}</span>}</div></button>;
+}
